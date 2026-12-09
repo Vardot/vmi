@@ -1,7 +1,8 @@
 name: 'VMI test base'
 description: >
-  Creates the "VMI test" content type whose full view mode is a Drupal Canvas
-  content template, and turns Canvas Override on for it. This is the state in
+  Creates the "VMI test" content type with an enabled Full content display
+  whose full view mode is a Drupal Canvas content template, and turns Canvas
+  Override on for it. This is the state in
   which Drupal CMS treats the node default display as a Canvas template, and it
   is the precondition the View Modes Inventory functional testing suite asserts
   against.
