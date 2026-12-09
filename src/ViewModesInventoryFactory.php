@@ -118,6 +118,13 @@ class ViewModesInventoryFactory implements ContainerInjectionInterface {
    *   The mapping data for the selected view mode.
    */
   public function mapViewModeWithLayout($selected_view_mode, $entity_type, $bundle_name, array $view_mode_mapping) {
+    // Every config template is a node view display or a node content template,
+    // so only a node bundle can use them. A bundle of another entity type would
+    // get node config for a content type that does not exist.
+    if ($entity_type !== 'node') {
+      return;
+    }
+
     // Get the default active theme.
     $defaultActiveTheme = $this->configFactory->get('system.theme')->get('default');
 
