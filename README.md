@@ -36,6 +36,7 @@
 
 
 ## Requirements
+* Drupal 11.4 or later, or Drupal 12. Drupal 10.6 sites stay on `8.x-2.25`.
 * Bootstrap theme or a sub theme.
 * Display Suite module.
 * Display Suite Extras module.

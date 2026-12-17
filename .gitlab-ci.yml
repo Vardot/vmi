@@ -17,8 +17,8 @@ include:
 variables:
   # PHP 8.5 for the drupalci job images (the template default is PHP 8.3).
   _TARGET_PHP: "8.5"
-  # The branch declares core ~10.6.0 || ~11.4.0; 11.4.0 to 11.4.7 break under Twig 3.30 (fixed in 11.4.8).
-  DRUPAL_CORE: "11.4.11"
+  # The branch declares core ^11.4 || ^12; 11.4.0 to 11.4.7 break under Twig 3.30 (fixed in 11.4.8).
+  DRUPAL_CORE: "11.5.1"
   IGNORE_PROJECT_DRUPAL_CORE_VERSION: "1"
   # No yarn.lock is committed; Yarn 4 would refuse to create one in CI.
   YARN_ENABLE_IMMUTABLE_INSTALLS: "false"
@@ -34,7 +34,7 @@ composer:
   variables:
     # The template's composer job sets DRUPAL_CORE itself, which overrides the
     # global value above, so the pin has to be on the job.
-    DRUPAL_CORE: "11.4.11"
+    DRUPAL_CORE: "11.5.1"
 
 .composer-base:
   variables:

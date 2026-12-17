@@ -5,9 +5,18 @@
  * Install view modes inventory module.
  */
 
+use Drupal\Core\Extension\ModuleWeight;
+
 /**
  * Implements hook_install().
  */
 function vmi_install() {
-  module_set_weight('vmi', 3);
+  // ModuleWeight exists from Drupal 11.5; Drupal 11.4 needs the function.
+  if (class_exists(ModuleWeight::class)) {
+    \Drupal::service(ModuleWeight::class)->set('vmi', 3);
+  }
+  else {
+    // @phpstan-ignore function.deprecated
+    module_set_weight('vmi', 3);
+  }
 }
